@@ -243,6 +243,16 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
   },
+  debugInfo: {
+    marginTop: 16,
+    padding: 8,
+    borderRadius: 4,
+    backgroundColor: 'rgba(0,0,0,0.05)',
+  },
+  debugText: {
+    fontSize: 12,
+    textAlign: 'center',
+  },
 });
 
 export default Login;
