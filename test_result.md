@@ -125,13 +125,16 @@ frontend:
     implemented: true
     working: false
     file: "app/(auth)/login.tsx, app/(auth)/register.tsx"
-    stuck_count: 1
+    stuck_count: 2
     priority: "high"
     needs_retesting: true
     status_history:
         - working: false
           agent: "main"
           comment: "Login page displays correctly but login functionality not working - form submits but no navigation"
+        - working: false
+          agent: "main"
+          comment: "Investigated React state issues - form inputs filled but debug info not updating, suggesting React state updates not working properly. Might be package version compatibility issue."
   
   - task: "React Context setup (Auth, Theme, Language)"
     implemented: true
