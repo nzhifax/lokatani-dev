@@ -146,6 +146,13 @@ const Login = () => {
               </Text>
             </TouchableOpacity>
 
+            {/* Debug info */}
+            <View style={styles.debugInfo}>
+              <Text style={[styles.debugText, { color: colors.textSecondary }]}>
+                Debug: Email={email}, Password={password.length} chars
+              </Text>
+            </View>
+
             <TouchableOpacity
               style={styles.linkButton}
               onPress={() => router.push('/(auth)/register')}
