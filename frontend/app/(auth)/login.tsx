@@ -29,25 +29,31 @@ const Login = () => {
   const { t } = useLanguage();
 
   const handleLogin = async () => {
+    console.log('handleLogin called');
+    console.log('Form data:', { email, password, selectedRole });
+    
     if (!email.trim()) {
+      console.log('Email validation failed');
       Alert.alert(t('error'), t('requiredField'));
       return;
     }
     
     if (!password.trim() || password.length < 6) {
+      console.log('Password validation failed');
       Alert.alert(t('error'), t('passwordTooShort'));
       return;
     }
 
+    console.log('Starting login process...');
     setLoading(true);
     try {
       const success = await login(email, password, selectedRole);
+      console.log('Login result:', success);
       if (success) {
-        // Use setTimeout to ensure the navigation happens after state update
-        setTimeout(() => {
-          router.replace('/(tabs)');
-        }, 100);
+        console.log('Login successful, navigating...');
+        router.replace('/(tabs)');
       } else {
+        console.log('Login failed');
         Alert.alert(t('error'), t('loginError'));
       }
     } catch (error) {
