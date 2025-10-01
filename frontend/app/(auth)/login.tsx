@@ -43,12 +43,15 @@ const Login = () => {
     try {
       const success = await login(email, password, selectedRole);
       if (success) {
-        Alert.alert(t('success'), t('loginSuccess'));
-        router.replace('/');
+        // Use setTimeout to ensure the navigation happens after state update
+        setTimeout(() => {
+          router.replace('/(tabs)');
+        }, 100);
       } else {
         Alert.alert(t('error'), t('loginError'));
       }
     } catch (error) {
+      console.error('Login error:', error);
       Alert.alert(t('error'), t('loginError'));
     } finally {
       setLoading(false);
