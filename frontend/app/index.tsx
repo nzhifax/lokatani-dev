@@ -11,9 +11,12 @@ export default function Index() {
   useEffect(() => {
     // Small delay to ensure contexts are loaded
     const timer = setTimeout(() => {
+      console.log('Index: isAuthenticated =', isAuthenticated);
       if (isAuthenticated) {
+        console.log('Index: Navigating to tabs');
         router.replace('/(tabs)');
       } else {
+        console.log('Index: Navigating to login');
         router.replace('/(auth)/login');
       }
     }, 1000);
